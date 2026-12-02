@@ -13,6 +13,8 @@ jobs:
         run: |
           unzip -q HIRO-CLIENT-0_9_9-keyed.zip
           ls
+      - name: Fix cast
+        run: sed -i 's/(BorderlessFullscreen.Switchable)window;/(BorderlessFullscreen.Switchable)(Object)window;/' HIRO-CLIENT-0.9.9-buildable/src/main/java/net/hiro/client/gui/BorderlessFullscreen.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,4 +29,3 @@ jobs:
         with:
           name: HIRO-CLIENT
           path: HIRO-CLIENT-0.9.9-buildable/build/libs/*.jar
-          
